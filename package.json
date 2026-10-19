@@ -1,0 +1,24 @@
+{
+  "name": "chat-bridge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm --prefix server i && npm --prefix client i",
+    "dev": "concurrently -n server,client -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shafin5714/chat-bridge.git"
+  },
+  "keywords": [],
+  "author": "Shafin5714",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shafin5714/chat-bridge/issues"
+  },
+  "homepage": "https://github.com/Shafin5714/chat-bridge#readme",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
