@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💬 Chat Bridge
+# 💬 TalkSphere
 
 **A full-stack real-time chat application with WebSocket-powered messaging, multi-file sharing, and secure token-based authentication.**
 
@@ -141,7 +141,7 @@
 ## 🏗 Architecture
 
 ```
-chat-bridge/
+talk-sphere/
 ├── client/                          # React SPA (Vite + TypeScript)
 │   └── src/
 │       ├── components/              # Shared UI components
@@ -185,10 +185,10 @@ chat-bridge/
 ```
 ┌──────────────┐         WebSocket         ┌──────────────┐
 │   Client A   │ ◄═══════════════════════► │   Server     │
-│  (React +    │   • newMessage            │  (Express +  │
-│   Socket.IO) │   • typingMessage         │   Socket.IO) │
-│              │   • getOnlineUsers        │              │
-│              │   • joinConversation      │              │
+│  (React +    │   • message:new           │  (Express +  │
+│   Socket.IO) │   • typing:send           │   Socket.IO) │
+│              │   • presence:list         │              │
+│              │   • room:join             │              │
 └──────────────┘                           └──────┬───────┘
                                                   │
                                                   │ WebSocket
@@ -238,11 +238,11 @@ chat-bridge/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Shafin5714/chat-bridge.git
-cd chat-bridge
+git clone https://github.com/YOUR_USERNAME/talk-sphere.git
+cd talk-sphere
 
 # 2. Install all dependencies (client + server)
-npm run install:all
+npm run setup
 ```
 
 ### Environment Setup
@@ -255,17 +255,17 @@ cp server/.env.example server/.env
 ```
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/chatbridge
+DATABASE_URL=mongodb://127.0.0.1:27017/talksphere
 NODE_ENV=development
-JWT_SECRET="YourAccessTokenSecret"
-JWT_REFRESH_SECRET="YourRefreshTokenSecret"
-CORS_ORIGIN=http://localhost:5173
-CLOUDINARY_CLOUD_NAME="your_cloud_name"
-CLOUDINARY_API_KEY="your_api_key"
-CLOUDINARY_API_SECRET="your_api_secret"
+ACCESS_TOKEN_SECRET="YourAccessTokenSecret"
+REFRESH_TOKEN_SECRET="YourRefreshTokenSecret"
+ALLOWED_ORIGIN=http://localhost:5173
+MEDIA_CLOUD_NAME="your_cloud_name"
+MEDIA_API_KEY="your_api_key"
+MEDIA_API_SECRET="your_api_secret"
 ```
 
-> **Note:** Use different, strong secrets for `JWT_SECRET` and `JWT_REFRESH_SECRET` in production.
+> **Note:** Use different, strong secrets for `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` in production.
 
 </details>
 
@@ -277,8 +277,8 @@ cp client/.env.example client/.env.local
 ```
 
 ```env
-VITE_BASE_URL=http://localhost:5000/api
-VITE_BACKEND_URL=http://localhost:5000
+VITE_API_URL=http://localhost:5000/api
+VITE_SERVER_URL=http://localhost:5000
 ```
 
 </details>
@@ -287,7 +287,7 @@ VITE_BACKEND_URL=http://localhost:5000
 
 ```bash
 # Start both server and client concurrently
-npm run dev
+npm run start:dev
 ```
 
 | Service  | URL                   |
@@ -341,11 +341,11 @@ npm run dev
 
 | Event              | Direction       | Payload                                              |
 | ------------------ | --------------- | ---------------------------------------------------- |
-| `newMessage`       | Server → Client | Full message object (with attachment subdocument)    |
-| `typingMessage`    | Client → Server | `{ senderId, conversationId, isTyping }`             |
-| `typingMessageGet` | Server → Client | `{ senderId, conversationId, isTyping }`             |
-| `getOnlineUsers`   | Server → Client | `string[]` of online user IDs                        |
-| `joinConversation` | Client → Server | `conversationId` string                              |
+| `message:new`      | Server → Client | Full message object (with attachment subdocument)    |
+| `typing:send`      | Client → Server | `{ senderId, conversationId, isTyping }`             |
+| `typing:receive`   | Server → Client | `{ senderId, conversationId, isTyping }`             |
+| `presence:list`    | Server → Client | `string[]` of online user IDs                        |
+| `room:join`        | Client → Server | `conversationId` string                              |
 
 ---
 
@@ -353,8 +353,8 @@ npm run dev
 
 | Script                | Description                                     |
 | --------------------- | ----------------------------------------------- |
-| `npm run install:all` | Install dependencies for both client and server |
-| `npm run dev`         | Start server and client concurrently            |
+| `npm run setup`       | Install dependencies for both client and server |
+| `npm run start:dev`   | Start server and client concurrently            |
 | `npm run build`       | Build the client for production                 |
 | `npm run lint`        | Run ESLint on the client code                   |
 
@@ -378,7 +378,7 @@ Distributed under the **ISC License**. See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Built by [@Shafin5714](https://github.com/Shafin5714)**
+**Built by [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)**
 
 ⭐ Star this repo if you found it useful!
 
