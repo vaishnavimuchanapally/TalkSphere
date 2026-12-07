@@ -1,23 +1,23 @@
 {
-  "name": "chat-bridge",
+  "name": "talk-sphere",
   "version": "1.0.0",
-  "description": "",
+  "description": "Real-time chat app with file sharing and token-based auth",
   "main": "index.js",
   "scripts": {
-    "install:all": "npm --prefix server i && npm --prefix client i",
-    "dev": "concurrently -n server,client -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\""
+    "setup": "npm --prefix server i && npm --prefix client i",
+    "start:dev": "concurrently -n api,web -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\""
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shafin5714/chat-bridge.git"
+    "url": "git+https://github.com/YOUR_USERNAME/talk-sphere.git"
   },
-  "keywords": [],
-  "author": "Shafin5714",
+  "keywords": ["chat", "websocket", "socket.io", "react", "express"],
+  "author": "YOUR_NAME",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Shafin5714/chat-bridge/issues"
+    "url": "https://github.com/YOUR_USERNAME/talk-sphere/issues"
   },
-  "homepage": "https://github.com/Shafin5714/chat-bridge#readme",
+  "homepage": "https://github.com/YOUR_USERNAME/talk-sphere#readme",
   "devDependencies": {
     "concurrently": "^9.1.2"
   }
